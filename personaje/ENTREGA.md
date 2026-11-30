@@ -10,14 +10,16 @@
 
 Tiene que ser lo que te pasó a ti. Para que tengas material, esto sí pasó al construir tu parte:
 
-- **El salto subía distinto según los cuadros por segundo.** Restando la gravedad completa
-  después de mover (Euler), a 30 cuadros/s el salto subía unos centímetros más que a 144. Se cambió
-  a restarla en dos mitades (antes y después de mover) y la prueba midió 1.60 m en los tres.
 - **Godot no encontraba el tipo de la cámara.** Al agregar `class_name CamaraSeguidora`, la prueba
   falló con «Could not find type "CamaraSeguidora"». Hubo que volver a importar el proyecto para
   que Godot registrara la clase.
 - **Al correr, la rapidez salía en 6 m/s en vez de 7.5.** No era el personaje: venía de la
   diagonal y se estaba rozando con una plataforma. Se probó en línea recta y dio 7.50.
+
+(No pasó, pero es una decisión que puedes explicar: la gravedad se resta en dos mitades, antes y
+después de mover, para que el salto mida lo mismo a cualquier cuadro por segundo. Restándola de
+golpe después de mover, la teoría dice que a 30 cuadros/s subiría unos centímetros de más; si
+quieres contarlo como atasco, pruébalo tú: cambia a una sola resta y mira el panel con F3.)
 
 ## 6. Uso de IA
 
