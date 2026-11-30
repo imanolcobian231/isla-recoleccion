@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://mundo_provisional/mundo_provisional.tscn" id="1_lquwl"]
+[ext_resource type="PackedScene" path="res://personaje/personaje.tscn" id="2_7mycd"]
+[ext_resource type="Script" path="res://personaje/personaje.gd" id="3_272bh"]
+[ext_resource type="Script" path="res://personaje/camara.gd" id="4_5vw27"]
+[ext_resource type="Script" path="res://personaje/depuracion.gd" id="5_kek77"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4c57u"]
+sky_top_color = Color(0.30980393, 0.56078434, 0.8784314, 1)
+sky_horizon_color = Color(0.7372549, 0.84313726, 0.9490196, 1)
+ground_horizon_color = Color(0.7372549, 0.84313726, 0.9490196, 1)
+
+[sub_resource type="Sky" id="Sky_efxa6"]
+sky_material = SubResource("ProceduralSkyMaterial_4c57u")
+
+[sub_resource type="Environment" id="Environment_dg77c"]
+background_mode = 2
+sky = SubResource("Sky_efxa6")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.45
+ambient_light_energy = 0.3
+reflected_light_source = 1
+tonemap_mode = 2
+
+[node name="Main" type="Node3D" unique_id=1532929027]
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=77058189]
+environment = SubResource("Environment_dg77c")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1084871428]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_energy = 0.4
+shadow_enabled = true
+
+[node name="MundoProvisional" type="Node3D" parent="." unique_id=309154029 instance=ExtResource("1_lquwl")]
+
+[node name="Personaje" type="CharacterBody3D" parent="." unique_id=352557113 node_paths=PackedStringArray("camara") groups=["jugador"] instance=ExtResource("2_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+script = ExtResource("3_272bh")
+camara = NodePath("../Camara")
+
+[node name="Camara" type="Camera3D" parent="." unique_id=786984860 node_paths=PackedStringArray("objetivo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 14.5)
+fov = 65.0
+script = ExtResource("4_5vw27")
+objetivo = NodePath("../Personaje")
+
+[node name="Depuracion" type="CanvasLayer" parent="." unique_id=186130658 node_paths=PackedStringArray("personaje")]
+script = ExtResource("5_kek77")
+personaje = NodePath("../Personaje")
+
+[node name="Texto" type="Label" parent="Depuracion" unique_id=324414668]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 12.0
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6

@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personaje/personaje.gd" id="1_rqmaa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_diry1"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8xir"]
+albedo_color = Color(0.18431373, 0.49803922, 0.84705883, 1)
+metallic_specular = 0.2
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fc0wv"]
+radius = 0.26
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnov3"]
+albedo_color = Color(0.3529412, 0.23137255, 0.13333334, 1)
+metallic_specular = 0.2
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tlnw6"]
+top_radius = 0.27
+bottom_radius = 0.27
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0r3kb"]
+albedo_color = Color(0.9098039, 0.7058824, 0.5411765, 1)
+metallic_specular = 0.2
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_b262r"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yumxj"]
+albedo_color = Color(0.08235294, 0.09019608, 0.10980392, 1)
+metallic_specular = 0.2
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_dnp0p"]
+radius = 0.035
+height = 0.07
+
+[sub_resource type="SphereMesh" id="SphereMesh_r23ug"]
+radius = 0.035
+height = 0.07
+
+[sub_resource type="SphereMesh" id="SphereMesh_r5506"]
+radius = 0.035
+height = 0.07
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ot3i2"]
+albedo_color = Color(0.7882353, 0.6431373, 0.39215687, 1)
+metallic_specular = 0.2
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q02tu"]
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.025
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mrsla"]
+top_radius = 0.16
+bottom_radius = 0.19
+height = 0.13
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sk46r"]
+radius = 0.075
+height = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_sa1st"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acq6f"]
+albedo_color = Color(0.23137255, 0.24705882, 0.2901961, 1)
+metallic_specular = 0.2
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jjgxo"]
+radius = 0.1
+height = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_1klsy"]
+size = Vector3(0.18, 0.12, 0.28)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5kb65"]
+radius = 0.075
+height = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_5mymo"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_35ox6"]
+radius = 0.1
+height = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_h4ea3"]
+size = Vector3(0.18, 0.12, 0.28)
+
+[sub_resource type="Animation" id="Animation_5thw4"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/Cadera/PiernaIzq:rotation:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.5, 0.0, -0.5, 0.0, 0.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/Cadera/PiernaDer:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.5, 0.0, 0.5, 0.0, -0.5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/Cadera/HombroIzq:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.4, 0.0, 0.4, 0.0, -0.4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/Cadera/HombroDer:rotation:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.4, 0.0, -0.4, 0.0, 0.4]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo/Cadera:position:y")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.8, 0.84, 0.8, 0.84, 0.8]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo/Cadera:rotation:x")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.04]
+}
+
+[sub_resource type="Animation" id="Animation_ibd8f"]
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/Cadera/PiernaIzq:rotation:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.9, 0.0, -0.9, 0.0, 0.9]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/Cadera/PiernaDer:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.9, 0.0, 0.9, 0.0, -0.9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/Cadera/HombroIzq:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.8, 0.0, 0.8, 0.0, -0.8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/Cadera/HombroDer:rotation:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.8, 0.0, -0.8, 0.0, 0.8]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo/Cadera:position:y")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.76, 0.85, 0.76, 0.85, 0.76]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo/Cadera:rotation:x")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.18]
+}
+
+[sub_resource type="Animation" id="Animation_2iwyf"]
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/Cadera:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.8, 0.815, 0.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/Cadera/HombroIzq:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.04, -0.04, 0.04]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/Cadera/HombroDer:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.04, 0.04, -0.04]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/Cadera/PiernaIzq:rotation:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo/Cadera/PiernaDer:rotation:x")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo/Cadera:rotation:x")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ugnjr"]
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Modelo/Cadera/PiernaIzq:rotation:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Modelo/Cadera/PiernaDer:rotation:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.35]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Modelo/Cadera/HombroIzq:rotation:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Modelo/Cadera/HombroDer:rotation:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Modelo/Cadera:position:y")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.8, 0.82]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Modelo/Cadera:rotation:x")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v0ku2"]
+_data = {
+&"caminar": SubResource("Animation_5thw4"),
+&"correr": SubResource("Animation_ibd8f"),
+&"quieto": SubResource("Animation_2iwyf"),
+&"saltar": SubResource("Animation_ugnjr")
+}
+
+[node name="Personaje" type="CharacterBody3D" unique_id=352557113 groups=["jugador"]]
+script = ExtResource("1_rqmaa")
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1412307724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_diry1")
+
+[node name="Modelo" type="Node3D" parent="." unique_id=1188975101]
+
+[node name="Cadera" type="Node3D" parent="Modelo" unique_id=140395769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Modelo/Cadera" unique_id=35344863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = SubResource("StandardMaterial3D_i8xir")
+mesh = SubResource("CapsuleMesh_fc0wv")
+
+[node name="Cinturon" type="MeshInstance3D" parent="Modelo/Cadera" unique_id=471052973]
+material_override = SubResource("StandardMaterial3D_jnov3")
+mesh = SubResource("CylinderMesh_tlnw6")
+
+[node name="Cabeza" type="Node3D" parent="Modelo/Cadera" unique_id=1168479090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+
+[node name="Cara" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=2024246146]
+material_override = SubResource("StandardMaterial3D_0r3kb")
+mesh = SubResource("SphereMesh_b262r")
+
+[node name="OjoIzq" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=866241717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03, -0.18)
+material_override = SubResource("StandardMaterial3D_yumxj")
+mesh = SubResource("SphereMesh_dnp0p")
+
+[node name="OjoDer" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=974425704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.03, -0.18)
+material_override = SubResource("StandardMaterial3D_yumxj")
+mesh = SubResource("SphereMesh_r23ug")
+
+[node name="Nariz" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=2030917474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.2)
+material_override = SubResource("StandardMaterial3D_0r3kb")
+mesh = SubResource("SphereMesh_r5506")
+
+[node name="Ala" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=1169631566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+material_override = SubResource("StandardMaterial3D_ot3i2")
+mesh = SubResource("CylinderMesh_q02tu")
+
+[node name="Copa" type="MeshInstance3D" parent="Modelo/Cadera/Cabeza" unique_id=1972440693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+material_override = SubResource("StandardMaterial3D_ot3i2")
+mesh = SubResource("CylinderMesh_mrsla")
+
+[node name="HombroIzq" type="Node3D" parent="Modelo/Cadera" unique_id=143904919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.55, 0)
+
+[node name="Brazo" type="MeshInstance3D" parent="Modelo/Cadera/HombroIzq" unique_id=1132423279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+material_override = SubResource("StandardMaterial3D_i8xir")
+mesh = SubResource("CapsuleMesh_sk46r")
+
+[node name="Mano" type="MeshInstance3D" parent="Modelo/Cadera/HombroIzq" unique_id=2001642807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("StandardMaterial3D_0r3kb")
+mesh = SubResource("SphereMesh_sa1st")
+
+[node name="PiernaIzq" type="Node3D" parent="Modelo/Cadera" unique_id=1944366342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Modelo/Cadera/PiernaIzq" unique_id=1202772824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+material_override = SubResource("StandardMaterial3D_acq6f")
+mesh = SubResource("CapsuleMesh_jjgxo")
+
+[node name="Bota" type="MeshInstance3D" parent="Modelo/Cadera/PiernaIzq" unique_id=1166613314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74, -0.05)
+material_override = SubResource("StandardMaterial3D_jnov3")
+mesh = SubResource("BoxMesh_1klsy")
+
+[node name="HombroDer" type="Node3D" parent="Modelo/Cadera" unique_id=75979252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.55, 0)
+
+[node name="Brazo" type="MeshInstance3D" parent="Modelo/Cadera/HombroDer" unique_id=1414278307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+material_override = SubResource("StandardMaterial3D_i8xir")
+mesh = SubResource("CapsuleMesh_5kb65")
+
+[node name="Mano" type="MeshInstance3D" parent="Modelo/Cadera/HombroDer" unique_id=1189372865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58, 0)
+material_override = SubResource("StandardMaterial3D_0r3kb")
+mesh = SubResource("SphereMesh_5mymo")
+
+[node name="PiernaDer" type="Node3D" parent="Modelo/Cadera" unique_id=2095827561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0, 0)
+
+[node name="Muslo" type="MeshInstance3D" parent="Modelo/Cadera/PiernaDer" unique_id=1973138238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+material_override = SubResource("StandardMaterial3D_acq6f")
+mesh = SubResource("CapsuleMesh_35ox6")
+
+[node name="Bota" type="MeshInstance3D" parent="Modelo/Cadera/PiernaDer" unique_id=335716020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74, -0.05)
+material_override = SubResource("StandardMaterial3D_jnov3")
+mesh = SubResource("BoxMesh_h4ea3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=309285283]
+libraries/ = SubResource("AnimationLibrary_v0ku2")
+autoplay = &"quieto"
