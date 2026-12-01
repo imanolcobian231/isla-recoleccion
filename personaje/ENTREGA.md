@@ -39,3 +39,11 @@ Borrador honesto (ajústalo a lo que tú hagas al revisarlo):
   salto de 1.60 m a 30, 60 y 144 cuadros/s, cámara que llega igual a cualquier FPS), jugué con el
   panel (F3) y cambié valores para ver el efecto: `suavidad` 12 y `altura_salto` 0.8.
   **Hazlo tú antes de escribirlo**, para que sea cierto.
+
+## Si el equipo usa lo de Mundo y Juego
+
+La IA también programó `mundo/` (Duran) y `juego/` (Isaac) a petición tuya. Cada uno tiene que
+decirlo en **su** etapa 6 y defender su parte con su guía (`mundo/DEFENSA.md`,
+`juego/DEFENSA.md`). En la tuya puedes agregar: «También le pedí que hiciera las partes de Mundo
+y Juego para tener el juego completo; mis compañeros las revisaron y las defienden ellos».
+(Escríbelo solo si así pasa.)

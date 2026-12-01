@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/terreno.gd" id="1_igd6v"]
+[ext_resource type="Material" path="res://mundo/materiales/suelo.tres" id="2_6bxv3"]
+[ext_resource type="Material" path="res://mundo/materiales/agua.tres" id="3_r2uki"]
+[ext_resource type="Script" path="res://mundo/arbol_fractal.gd" id="4_u2o2t"]
+[ext_resource type="Material" path="res://mundo/materiales/tronco.tres" id="5_2iuni"]
+[ext_resource type="Material" path="res://mundo/materiales/hojas.tres" id="6_veloh"]
+[ext_resource type="PackedScene" path="res://mundo/fogata.tscn" id="7_481wk"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_02t6k"]
+sky_top_color = Color(0.31, 0.56, 0.88, 1)
+sky_horizon_color = Color(0.74, 0.84, 0.95, 1)
+ground_bottom_color = Color(0.05, 0.27, 0.48, 1)
+ground_horizon_color = Color(0.74, 0.84, 0.95, 1)
+
+[sub_resource type="Sky" id="Sky_ky4k1"]
+sky_material = SubResource("ProceduralSkyMaterial_02t6k")
+
+[sub_resource type="Environment" id="Environment_n1x8v"]
+background_mode = 2
+sky = SubResource("Sky_ky4k1")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.45
+ambient_light_energy = 0.3
+reflected_light_source = 1
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.74, 0.84, 0.95, 1)
+fog_density = 0.0015
+fog_sky_affect = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d0ucm"]
+material = ExtResource("3_r2uki")
+size = Vector2(480, 480)
+subdivide_width = 240
+subdivide_depth = 240
+
+[node name="Mundo" type="Node3D" unique_id=730528609]
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=1482866058]
+environment = SubResource("Environment_n1x8v")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1334524603]
+transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+light_energy = 0.4
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="Terreno" type="StaticBody3D" parent="." unique_id=1556150339]
+script = ExtResource("1_igd6v")
+material_suelo = ExtResource("2_6bxv3")
+
+[node name="Agua" type="MeshInstance3D" parent="." unique_id=450466096]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_d0ucm")
+
+[node name="Arboles" type="Node3D" parent="." unique_id=495582430]
+
+[node name="Arbol1" type="MeshInstance3D" parent="Arboles" unique_id=2116105400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -12)
+script = ExtResource("4_u2o2t")
+angulo = 30.0
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol2" type="MeshInstance3D" parent="Arboles" unique_id=73331697]
+transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 2, 0, -26)
+script = ExtResource("4_u2o2t")
+largo = 2.4
+semilla = 2
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol3" type="MeshInstance3D" parent="Arboles" unique_id=920745845]
+transform = Transform3D(-0.8568887, 0, 0.51550144, 0, 1, 0, -0.51550144, 0, -0.8568887, 27, 0, 4)
+script = ExtResource("4_u2o2t")
+niveles = 3
+angulo = 38.0
+semilla = 3
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol4" type="MeshInstance3D" parent="Arboles" unique_id=992710463]
+transform = Transform3D(-0.72593224, 0, -0.68776625, 0, 1, 0, 0.68776625, 0, -0.72593224, -22, 0, 14)
+script = ExtResource("4_u2o2t")
+angulo = 30.0
+largo = 2.4
+semilla = 4
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol5" type="MeshInstance3D" parent="Arboles" unique_id=766295291]
+transform = Transform3D(0.4685165, 0, -0.88345474, 0, 1, 0, 0.88345474, 0, 0.4685165, 16, 0, 22)
+script = ExtResource("4_u2o2t")
+semilla = 5
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol6" type="MeshInstance3D" parent="Arboles" unique_id=641586939]
+transform = Transform3D(0.97658765, 0, 0.21511999, 0, 1, 0, -0.21511999, 0, 0.97658765, -8, 0, 24)
+script = ExtResource("4_u2o2t")
+niveles = 3
+angulo = 38.0
+largo = 2.4
+semilla = 6
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Arbol7" type="MeshInstance3D" parent="Arboles" unique_id=324865847]
+transform = Transform3D(0.05395523, 0, 0.9985434, 0, 1, 0, -0.9985434, 0, 0.05395523, -26, 0, -8)
+script = ExtResource("4_u2o2t")
+angulo = 30.0
+semilla = 7
+material_tronco = ExtResource("5_2iuni")
+material_hojas = ExtResource("6_veloh")
+
+[node name="Fogata" parent="." unique_id=241301376 instance=ExtResource("7_481wk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 18)

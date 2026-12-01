@@ -1,0 +1,27 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://juego/coleccionable.gd" id="1_sg07t"]
+[ext_resource type="Material" path="res://mundo/materiales/cristal.tres" id="2_prugs"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aaeko"]
+_surfaces = [{
+"aabb": AABB(-0.32, -0.55, -0.27712813, 0.64, 1.1, 0.55425626),
+"format": 34359738375,
+"material": ExtResource("2_prugs"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAAAM3MDD8AAAAACtejPgAAAAAAAAAACtcjPgAAAAC9440+AAAAAM3MDL8AAAAACtcjPgAAAAC9440+CtejPgAAAAAAAAAAAAAAAM3MDD8AAAAACtcjPgAAAAC9440+CtcjvgAAAAC9440+AAAAAM3MDL8AAAAACtcjvgAAAAC9440+CtcjPgAAAAC9440+AAAAAM3MDD8AAAAACtcjvgAAAAC9440+CtejvgAAAABSuDQkAAAAAM3MDL8AAAAACtejvgAAAABSuDQkCtcjvgAAAAC9440+AAAAAM3MDD8AAAAACtejvgAAAABSuDQkCtcjvgAAAAC9442+AAAAAM3MDL8AAAAACtcjvgAAAAC9442+CtejvgAAAABSuDQkAAAAAM3MDD8AAAAACtcjvgAAAAC9442+CtcjPgAAAAC9442+AAAAAM3MDL8AAAAACtcjPgAAAAC9442+CtcjvgAAAAC9442+AAAAAM3MDD8AAAAACtcjPgAAAAC9442+CtejPgAAAABSuLSkAAAAAM3MDL8AAAAACtejPgAAAABSuLSkCtcjPgAAAAC9442+R7t9ohxRW8ZHu32iHFFbxke7faIcUVvGR7uBXQNRhqhHu4FdA1GGqEe7gV0DUYao/3/iqoJtlpv/f+Kqgm2Wm/9/4qqCbZab/38cVdFIPYn/fxxV0Ug9if9/HFXRSD2Jt0R9okaMeai3RH2iRox5qLdEfaJGjHmot0SBXYyaz823RIFdjJrPzbdEgV2Mms/NfSK3xANRhqh9IrfEA1GGqH0it8QDUYaofSJHOxxRW8Z9Ikc7HFFbxn0iRzscUVvGHNX//9FIPYkc1f//0Ug9iRzV///RSD2JHNUAAIJtlpsc1QAAgm2WmxzVAACCbZabgd23xIyaz82B3bfEjJrPzYHdt8SMms/Ngd1HO0aMeaiB3Uc7Rox5qIHdRztGjHmo")
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aajsf"]
+radius = 0.6
+
+[node name="Cristal" type="Area3D" unique_id=35798325]
+script = ExtResource("1_sg07t")
+
+[node name="Malla" type="MeshInstance3D" parent="." unique_id=1076277718]
+mesh = SubResource("ArrayMesh_aaeko")
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1206706727]
+shape = SubResource("SphereShape3D_aajsf")

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://mundo/bandas.gdshader" id="1_vrqq5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vrqq5")
+shader_parameter/color = Color(0.31247997, 0.62, 0.2356, 1)
+shader_parameter/bandas = 2

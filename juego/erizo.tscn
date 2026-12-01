@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://juego/erizo.gd" id="1_bfsno"]
+[ext_resource type="Material" path="res://mundo/materiales/erizo.tres" id="2_8otlp"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_whk6y"]
+material = ExtResource("2_8otlp")
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hacxp"]
+radius = 0.75
+
+[node name="Erizo" type="Area3D" unique_id=1482403015]
+script = ExtResource("1_bfsno")
+puntos_control = PackedVector2Array()
+color_ruta = Color(0.95, 0.6042, 0.285, 1)
+
+[node name="Cuerpo" type="MeshInstance3D" parent="." unique_id=167563004]
+mesh = SubResource("SphereMesh_whk6y")
+
+[node name="Colision" type="CollisionShape3D" parent="." unique_id=1086116869]
+shape = SubResource("SphereShape3D_hacxp")

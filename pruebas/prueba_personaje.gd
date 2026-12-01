@@ -50,7 +50,7 @@ func _rapidez() -> float:
 
 
 func _correr() -> void:
-	var escena: Node = load("res://main.tscn").instantiate()
+	var escena: Node = load("res://pruebas/escena_personaje.tscn").instantiate()
 	root.add_child(escena)
 	p = escena.get_node("Personaje")
 	cam = escena.get_node("Camara")

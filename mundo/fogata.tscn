@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mundo/fogata.gd" id="1_833ij"]
+[ext_resource type="Material" path="res://mundo/materiales/tronco.tres" id="2_ja3vg"]
+[ext_resource type="Material" path="res://mundo/materiales/piedra.tres" id="3_a5mk3"]
+[ext_resource type="Material" path="res://mundo/materiales/fuego.tres" id="4_q75qa"]
+[ext_resource type="Material" path="res://mundo/materiales/fuego_centro.tres" id="5_4ax7q"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w4mow"]
+material = ExtResource("2_ja3vg")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 1.1
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bqkto"]
+material = ExtResource("3_a5mk3")
+radius = 0.17
+height = 0.26
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6ej4u"]
+material = ExtResource("4_q75qa")
+top_radius = 0.0
+bottom_radius = 0.3
+height = 0.9
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ab1nl"]
+material = ExtResource("5_4ax7q")
+top_radius = 0.0
+bottom_radius = 0.17
+height = 0.55
+radial_segments = 8
+
+[node name="Fogata" type="Node3D" unique_id=241301376]
+script = ExtResource("1_833ij")
+
+[node name="Lenio1" type="MeshInstance3D" parent="." unique_id=2037581667]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, 0, 0.18, 0)
+mesh = SubResource("CylinderMesh_w4mow")
+
+[node name="Lenio2" type="MeshInstance3D" parent="." unique_id=431005724]
+transform = Transform3D(-0.50000006, 0.81379765, 0.29619813, 0, 0.34202015, -0.9396926, -0.8660254, -0.46984637, -0.17101009, 0, 0.18, 0)
+mesh = SubResource("CylinderMesh_w4mow")
+
+[node name="Lenio3" type="MeshInstance3D" parent="." unique_id=1691119797]
+transform = Transform3D(-0.4999999, -0.8137977, -0.29619816, 0, 0.34202015, -0.9396926, 0.86602545, -0.46984622, -0.17101005, 0, 0.18, 0)
+mesh = SubResource("CylinderMesh_w4mow")
+
+[node name="Piedra1" type="MeshInstance3D" parent="." unique_id=2032025465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.08, 0)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra2" type="MeshInstance3D" parent="." unique_id=2044158521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5362311, 0.08, 0.44995135)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra3" type="MeshInstance3D" parent="." unique_id=216796560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12155373, 0.08, 0.6893654)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra4" type="MeshInstance3D" parent="." unique_id=568319156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.08, 0.60621774)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra5" type="MeshInstance3D" parent="." unique_id=1554755059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6577848, 0.08, 0.23941411)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra6" type="MeshInstance3D" parent="." unique_id=1075911856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6577848, 0.08, -0.23941411)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra7" type="MeshInstance3D" parent="." unique_id=1722300201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.08, -0.60621774)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra8" type="MeshInstance3D" parent="." unique_id=798504627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12155373, 0.08, -0.6893654)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Piedra9" type="MeshInstance3D" parent="." unique_id=246721361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5362311, 0.08, -0.44995135)
+mesh = SubResource("SphereMesh_bqkto")
+
+[node name="Llama" type="Node3D" parent="." unique_id=1781778854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Fuego" type="MeshInstance3D" parent="Llama" unique_id=1592251848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_6ej4u")
+
+[node name="Centro" type="MeshInstance3D" parent="Llama" unique_id=185056749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_ab1nl")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=582981929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_color = Color(1, 0.652, 0.39999998, 1)
+light_energy = 2.6
+shadow_enabled = true
+omni_range = 9.0

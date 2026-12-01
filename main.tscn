@@ -1,60 +1,119 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://mundo_provisional/mundo_provisional.tscn" id="1_lquwl"]
-[ext_resource type="PackedScene" path="res://personaje/personaje.tscn" id="2_7mycd"]
-[ext_resource type="Script" path="res://personaje/personaje.gd" id="3_272bh"]
-[ext_resource type="Script" path="res://personaje/camara.gd" id="4_5vw27"]
-[ext_resource type="Script" path="res://personaje/depuracion.gd" id="5_kek77"]
+[ext_resource type="PackedScene" path="res://mundo/mundo.tscn" id="1_5vw27"]
+[ext_resource type="PackedScene" path="res://personaje/personaje.tscn" id="2_kek77"]
+[ext_resource type="Script" path="res://personaje/camara.gd" id="3_4c57u"]
+[ext_resource type="PackedScene" path="res://juego/cristal.tscn" id="4_efxa6"]
+[ext_resource type="PackedScene" path="res://juego/erizo.tscn" id="5_dg77c"]
+[ext_resource type="Script" path="res://juego/juego.gd" id="6_ycdy4"]
+[ext_resource type="Script" path="res://juego/hud.gd" id="7_w48qg"]
+[ext_resource type="Script" path="res://personaje/depuracion.gd" id="8_vivmo"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4c57u"]
-sky_top_color = Color(0.30980393, 0.56078434, 0.8784314, 1)
-sky_horizon_color = Color(0.7372549, 0.84313726, 0.9490196, 1)
-ground_horizon_color = Color(0.7372549, 0.84313726, 0.9490196, 1)
+[node name="Main" type="Node3D" unique_id=1772004323]
 
-[sub_resource type="Sky" id="Sky_efxa6"]
-sky_material = SubResource("ProceduralSkyMaterial_4c57u")
+[node name="Mundo" parent="." unique_id=730528609 instance=ExtResource("1_5vw27")]
 
-[sub_resource type="Environment" id="Environment_dg77c"]
-background_mode = 2
-sky = SubResource("Sky_efxa6")
-ambient_light_source = 3
-ambient_light_sky_contribution = 0.45
-ambient_light_energy = 0.3
-reflected_light_source = 1
-tonemap_mode = 2
-
-[node name="Main" type="Node3D" unique_id=1532929027]
-
-[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=77058189]
-environment = SubResource("Environment_dg77c")
-
-[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1084871428]
-transform = Transform3D(0.81915206, 0.43938506, -0.36868784, 0, 0.64278764, 0.76604444, 0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
-light_energy = 0.4
-shadow_enabled = true
-
-[node name="MundoProvisional" type="Node3D" parent="." unique_id=309154029 instance=ExtResource("1_lquwl")]
-
-[node name="Personaje" type="CharacterBody3D" parent="." unique_id=352557113 node_paths=PackedStringArray("camara") groups=["jugador"] instance=ExtResource("2_7mycd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
-script = ExtResource("3_272bh")
+[node name="Personaje" parent="." unique_id=352557113 node_paths=PackedStringArray("camara") instance=ExtResource("2_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3651718, 24)
 camara = NodePath("../Camara")
 
-[node name="Camara" type="Camera3D" parent="." unique_id=786984860 node_paths=PackedStringArray("objetivo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 14.5)
+[node name="Camara" type="Camera3D" parent="." unique_id=591258191 node_paths=PackedStringArray("objetivo")]
+transform = Transform3D(1, 0, 0, 0, 0.95577896, 0.29408583, 0, -0.29408583, 0.95577896, 0, 4.5651717, 30.5)
 fov = 65.0
-script = ExtResource("4_5vw27")
+script = ExtResource("3_4c57u")
 objetivo = NodePath("../Personaje")
 
-[node name="Depuracion" type="CanvasLayer" parent="." unique_id=186130658 node_paths=PackedStringArray("personaje")]
-script = ExtResource("5_kek77")
+[node name="Objetos" type="Node3D" parent="." unique_id=1795422591]
+
+[node name="Cristales" type="Node3D" parent="Objetos" unique_id=1877860289]
+
+[node name="Cristal01" parent="Objetos/Cristales" unique_id=35798325 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8161497, 16)
+
+[node name="Cristal02" parent="Objetos/Cristales" unique_id=1987702057 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.7438893, 18)
+
+[node name="Cristal03" parent="Objetos/Cristales" unique_id=523176269 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.4426508, 16)
+
+[node name="Cristal04" parent="Objetos/Cristales" unique_id=1123386207 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.9407414, 0)
+
+[node name="Cristal05" parent="Objetos/Cristales" unique_id=200775737 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.3582783, 2)
+
+[node name="Cristal06" parent="Objetos/Cristales" unique_id=1329565860 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.3773224, 6)
+altura_sobre_piso = 2.8
+
+[node name="Cristal07" parent="Objetos/Cristales" unique_id=332369698 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.6041436, 6)
+altura_sobre_piso = 2.8
+
+[node name="Cristal08" parent="Objetos/Cristales" unique_id=722315712 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 7.9636674, -12)
+
+[node name="Cristal09" parent="Objetos/Cristales" unique_id=1209197924 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2.7709262, -22)
+
+[node name="Cristal10" parent="Objetos/Cristales" unique_id=1910992843 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.131995, -14)
+
+[node name="Cristal11" parent="Objetos/Cristales" unique_id=874934573 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.4112053, -20)
+
+[node name="Cristal12" parent="Objetos/Cristales" unique_id=587859960 groups=["cristal"] instance=ExtResource("4_efxa6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 1.5837823, 4)
+
+[node name="Erizos" type="Node3D" parent="Objetos" unique_id=1455823619]
+
+[node name="ErizoBezier" parent="Objetos/Erizos" unique_id=1482403015 groups=["erizo"] instance=ExtResource("5_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 1.8486599, 6)
+puntos_control = PackedVector2Array(-22, 6, -8, 22, 8, -6, 22, 10)
+velocidad = 0.07
+color_ruta = Color(0.95, 0.5795, 0.2375, 1)
+
+[node name="ErizoBsplineCerro" parent="Objetos/Erizos" unique_id=466293128 groups=["erizo"] instance=ExtResource("5_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.166666, 3.5584862, -12)
+tipo = 1
+puntos_control = PackedVector2Array(25, -12, 19.5, -2.5, 8.5, -2.5, 3, -12, 8.5, -21.5, 19.5, -21.5)
+velocidad = 0.45
+color_ruta = Color(0.9405, 0.475, 0.95, 1)
+
+[node name="ErizoBsplineOeste" parent="Objetos/Erizos" unique_id=1721792084 groups=["erizo"] instance=ExtResource("5_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4166665, 1.881219, -15.791667)
+tipo = 1
+puntos_control = PackedVector2Array(-24, -6, -18, -20, -6, -22, -6, -10, -14, -2)
+velocidad = 0.4
+inicio = 2.5
+color_ruta = Color(0.42749998, 0.6991999, 0.95, 1)
+
+[node name="Juego" type="Node" parent="." unique_id=1819060498 node_paths=PackedStringArray("personaje", "camara")]
+script = ExtResource("6_ycdy4")
+personaje = NodePath("../Personaje")
+camara = NodePath("../Camara")
+
+[node name="HUD" type="CanvasLayer" parent="Juego" unique_id=576213089]
+layer = 2
+
+[node name="Pantalla" type="Control" parent="Juego/HUD" unique_id=473580847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7_w48qg")
+
+[node name="Depuracion" type="CanvasLayer" parent="." unique_id=822696788 node_paths=PackedStringArray("personaje")]
+visible = false
+script = ExtResource("8_vivmo")
 personaje = NodePath("../Personaje")
 
-[node name="Texto" type="Label" parent="Depuracion" unique_id=324414668]
+[node name="Texto" type="Label" parent="Depuracion" unique_id=258797044]
 offset_left = 16.0
-offset_top = 12.0
+offset_top = 150.0
 offset_right = 16.0
-offset_bottom = 12.0
+offset_bottom = 150.0
 theme_override_font_sizes/font_size = 15
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)

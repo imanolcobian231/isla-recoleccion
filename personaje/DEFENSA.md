@@ -10,8 +10,10 @@ Mis cuatro piezas y dónde están:
 | 3. Cámara que sigue al personaje, suavizada con `dt` | `camara.gd` · `_physics_process` y `_posicion_deseada()` |
 | 4. Animación por cuadros clave | `personaje.tscn` → nodo `AnimationPlayer` (quieto, caminar, correr, saltar) y `_elegir_animacion()` |
 
-Para demostrar en vivo: **F3** cambia los cuadros por segundo de la física (30 → 60 → 144) y el
-panel de arriba a la izquierda mide la rapidez y la altura de cada salto. **F1** lo oculta.
+Para demostrar en vivo: **F1** muestra el panel del personaje (en el juego empieza oculto, abajo
+del HUD); mide la rapidez y la altura de cada salto. **F3** cambia los cuadros por segundo de la
+física (30 → 60 → 144). En `pruebas/escena_personaje.tscn` está el piso plano donde se probó,
+con el panel ya visible.
 
 ---
 
@@ -147,15 +149,14 @@ Todo lo de abajo se cambia en el **Inspector** (los `@export`) o en una línea. 
   llega igual a cualquier FPS, que «adelante» es hacia donde mira la cámara y las animaciones.
 - **Jugando:** con el panel (F3/F1) a la vista.
 
-## Juntarlo con Mundo y Juego
+## Cómo se junta con Mundo y Juego (ya está hecho en `main.tscn`)
 
-- Copiar la carpeta `personaje/` al proyecto del equipo y las acciones del teclado
-  (Proyecto → Configuración → Mapa de entrada): adelante, atras, izquierda, derecha, saltar,
-  correr, camara_izquierda, camara_derecha, depuracion_fps, depuracion_panel.
-- En la escena principal: instanciar `personaje.tscn`, una `Camera3D` con `camara.gd`
-  (`objetivo` = Personaje) y en el Personaje `camara` = esa cámara.
-- **Mundo (Duran):** el terreno necesita colisión para que el personaje lo pise:
-  `StaticBody3D` + `CollisionShape3D` con `malla.create_trimesh_shape()` de su `ArrayMesh`.
-  `mundo_provisional/` se borra cuando esté su isla.
-- **Juego (Isaac):** el Personaje está en el grupo **`jugador`**; en sus `Area3D`:
-  `body_entered` → `if body.is_in_group("jugador")`.
+- **Mundo (Duran):** el terreno es un `StaticBody3D` con la colisión sacada de su propia malla
+  (`create_trimesh_shape()`); el personaje lo pisa con `move_and_slide()`. Las laderas llegan a
+  39° y `floor_max_angle` (45°) deja subirlas.
+- **Juego (Isaac):** el Personaje está en el grupo **`jugador`**. Los cristales (`Area3D`) lo
+  detectan con `body_entered`; los erizos con `overlaps_body()`. Cuando un erizo te golpea,
+  `juego.gd` cambia tu `velocity` (el empujón) y tu propio código lo frena con `aceleracion · dt`.
+  Fuera de JUGANDO el juego se pausa y tu personaje se congela.
+- Si caes al agua, `juego.gd` te regresa al inicio y acomoda la cámara con `_posicion_deseada()`,
+  tu misma función.

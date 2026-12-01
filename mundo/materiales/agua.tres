@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://mundo/agua.gdshader" id="1_cxi3h"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cxi3h")
+shader_parameter/color_profundo = null
+shader_parameter/color_claro = null
+shader_parameter/altura_ola = null
+shader_parameter/largo_ola = null
+shader_parameter/velocidad = null
